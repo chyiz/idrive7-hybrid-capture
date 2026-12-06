@@ -56,6 +56,7 @@ async function run() {
             { name: 'optional catch binding (catch {)', re: /\bcatch\s*\{/ },
             { name: 'fs.mkdirSync recursive option', re: /recursive\s*:\s*true/ },
             { name: 'Object.fromEntries', re: /Object\.fromEntries/ },
+            { name: 'ES2018 Unicode property escape (\\p{})', re: /\\[pP]\{/ },
         ];
         files.forEach((f) => {
             const src = fs.readFileSync(path.join(APP_DIR, f), 'utf8');

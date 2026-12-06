@@ -322,6 +322,15 @@ mgu.run({
             refreshUi(true);
         });
 
+        if (typeof ctx.onPanic === 'function') {
+            ctx.onPanic((on) => {
+                if (on && probes.routeLoopActive) {
+                    probes.stopFakeRouteForecast('stop_all').catch(() => {});
+                    refreshUi(true);
+                }
+            });
+        }
+
         if (settings.get('autoRecord') === true) {
             recorder.start({ autoRecord: true, initial: hub.snapshot() });
         }
