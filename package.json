@@ -4,7 +4,8 @@
   "private": true,
   "license": "GPL-3.0-only",
   "scripts": {
-    "build": "python3 vendor/cauliflowermossgrape-idrive7-apps/kit/tools/build.py --stub-sdk hybrid_capture",
+    "build": "python3 scripts/build_app.py --stub-sdk hybrid_capture",
+    "build:release": "python3 scripts/build_app.py --omit-sdk hybrid_capture",
     "test": "node test/run_tests.js"
   }
 }

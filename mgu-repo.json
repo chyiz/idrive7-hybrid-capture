@@ -6,10 +6,13 @@
     "icon": "icon.png",
     "mguHmi": ["ID7"],
     "build": {
-      "python": "vendor/cauliflowermossgrape-idrive7-apps/kit/tools/build.py",
-      "args": ["{id}"],
-      "sdk": "oap-sdk",
-      "output": "dist/{id}@{version}.tgz"
+      "python": "scripts/build_app.py",
+      "args": ["--omit-sdk", "{id}"],
+      "output": "dist/{id}@{version}.tgz",
+      "shared": [
+        "vendor/mgu-kit",
+        "LICENSE"
+      ]
     }
   }
 }
